@@ -1,5 +1,8 @@
 # Submission Summary — Ajaia Workspace
 
+- **Live Deployment (Vercel)**: https://ajaia-collaborative-editor-eight.vercel.app
+- **GitHub Repository**: https://github.com/smjaveed786/ajaia-collaborative-editor
+
 ## Implemented Scope
 
 - **Dashboard & Navigation**: Left sidebar with Ajaia Workspace branding, New Document, Import File (`.txt`/`.md`), section filters (`All Documents`, `Recent Documents`, `My Documents`, `Shared with Me`), title search, last-modified sorting, owner & sharing badges, loading/empty states, and responsive mobile drawer.
@@ -16,8 +19,8 @@
 
 - **Automated Tests (`npm test`)**: **5 test files passed, 26 tests passed** (`localStorageAdapter.test.ts`, `supabaseAdapter.test.ts`, `importDocument.test.ts`, `SupabaseAuth.test.tsx`, `App.test.tsx`).
 - **Build & Lint**: `npm run build` (`tsc -b && vite build`) passed cleanly; `npm run lint` (`oxlint`) passed with **0 warnings and 0 errors**.
-- **Live Supabase Verification**:
-  - Verified `handle_new_user()` profile creation, authenticated Sign In/Sign Out, `documents` JSONB persistence across reload, `document_shares` creation (`viewer` -> `editor`), viewer read-only enforcement, editor collaborative edits, and direct PostgreSQL RLS blocks for unauthorized users and editor `owner_id` hijack attempts.
+- **Live Supabase & Production Verification**:
+  - Verified on both `http://localhost:5173/` and `https://ajaia-collaborative-editor-eight.vercel.app/`: `handle_new_user()` profile creation, Sign Up / Sign In / Sign Out, session restoration on reload, `documents` JSONB persistence, `document_shares` creation (`viewer` -> `editor`), viewer read-only enforcement, editor collaborative edits, and RLS isolation for unshared users.
 
 ## Known Limitations
 
